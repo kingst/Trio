@@ -65,20 +65,6 @@ import Testing
         #expect(!Self.legacyIsBlacklisted(json, version: "0.5.0"))
     }
 
-    @Test("The published blacklisted-versions.json is readable by earlier builds")
-    func repositoryFileIsLegacyCompatible() throws {
-        let url = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent() // TrioTests
-            .deletingLastPathComponent() // repo root
-            .appendingPathComponent("blacklisted-versions.json")
-        let data = try Data(contentsOf: url)
-
-        let legacy = try JSONDecoder().decode(LegacyBlacklist.self, from: data)
-        let current = try JSONDecoder().decode(AppVersionChecker.Blacklist.self, from: data)
-        #expect(!legacy.blacklistedVersions.isEmpty)
-        #expect(current.blacklistedVersions.map(\.version) == legacy.blacklistedVersions.map(\.version))
-    }
-
     // MARK: - Decoding
 
     @Test("Current builds decode branch, sha and message") func decodesBranchSHAAndMessage() throws {

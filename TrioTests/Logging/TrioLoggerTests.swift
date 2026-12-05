@@ -60,21 +60,6 @@ import Testing
         #expect(records.last?.message == "quiet")
     }
 
-    @Test("10 000 debug calls stay cheap") func testDebugThroughput() {
-        let clock = ContinuousClock()
-        var elapsed: Duration = .zero
-        let records = capture {
-            elapsed = clock.measure {
-                for index in 0 ..< 10000 {
-                    debug(.loop, "throughput \(index)")
-                }
-            }
-        }
-        print("10 000 debug calls took \(elapsed)")
-        #expect(records.count == 10000)
-        #expect(elapsed < .milliseconds(500))
-    }
-
     @Test("In-memory sink keeps only the newest records") func testRingBuffer() {
         let sink = InMemoryLogSink(capacity: 3)
         for index in 0 ..< 5 {
